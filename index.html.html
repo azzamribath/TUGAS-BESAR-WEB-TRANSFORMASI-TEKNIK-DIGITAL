@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost &amp; Found Kampus</title>
+<style>
+:root{--bg:#f7f0e3;--bg2:#efe3cf;--card:#fffdf8;--ink:#1e2a3b;--mute:#5d6676;--navy:#1e2a3b;--on:#f7f0e3;--yel:#f5c242;--org:#e8643a;--line:#e2d5bd;--ok:#2f8f5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b27;--bg2:#1a2231;--card:#202a3a;--ink:#f1ebdf;--mute:#a4adbc;--navy:#0e141d;--line:#34415a}}
+:root[data-theme="dark"]{--bg:#141b27;--bg2:#1a2231;--card:#202a3a;--ink:#f1ebdf;--mute:#a4adbc;--navy:#0e141d;--line:#34415a}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:var(--on)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.logo{font-weight:800;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{font-style:normal;background:var(--yel);color:#1e2a3b;border-radius:6px;padding:2px 8px;font-size:13px;transform:rotate(-4deg)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--on);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:8px;opacity:.85}
+nav a.on{background:var(--yel);color:#1e2a3b;opacity:1;font-weight:700}
+main{padding:24px 0 48px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 8px}h2{font-size:22px;margin:0 0 6px}h3{margin:0 0 6px;font-size:16px}
+.mute{color:var(--mute)}.small{font-size:13px}
+.band{background:var(--navy);color:var(--on);border-radius:16px;padding:28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.band h1 span{color:var(--yel)}.band p{margin:0;color:#c9c2b3;max-width:520px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;background:var(--navy);color:var(--on);text-align:center}
+.btn.y{background:var(--yel);color:#1e2a3b}.btn.o{background:var(--org);color:#fff}.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.s{padding:7px 12px;font-size:13px}
+.btn:hover{filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:26px;display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}
+input,select,textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.bar input{flex:2;min-width:180px;width:auto}.bar select{flex:1;min-width:130px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--org)}
+.ph{height:130px;background:var(--bg2);display:grid;place-items:center;font-size:44px;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:12px 14px}.card .b b{display:block}
+.tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px;background:var(--org);color:#fff}
+.tag.f{background:var(--yel);color:#1e2a3b}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--bg2);color:var(--mute);margin-top:6px;margin-right:4px}
+.chip.m{background:var(--yel);color:#1e2a3b}.chip.ok{background:var(--ok);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:640px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{background:var(--bg2);border-left:4px solid var(--yel);padding:10px 14px;border-radius:0 10px 10px 0;font-size:13px;margin-top:14px}
+.ov{position:fixed;inset:0;background:rgba(10,14,22,.6);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+.ov[hidden]{display:none}
+.mod{background:var(--bg);border-radius:16px;max-width:560px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mod .ph{height:190px}.mod .in{padding:20px}
+.x{position:absolute;top:8px;right:8px;background:var(--navy);color:var(--on);border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;z-index:2}
+.m-row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.sec{margin-top:28px}.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px;margin:12px 0}.kv span:nth-child(odd){color:var(--mute)}
+.claim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;font-size:14px}.cmp div{background:var(--bg2);border-radius:8px;padding:8px 10px}
+.tabs{display:flex;gap:6px;margin:16px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on);padding:11px 18px;border-radius:10px;font-size:14px;z-index:30;border:1px solid var(--yel)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:0 18px 28px}footer a{color:var(--org);cursor:pointer}
+@media(max-width:600px){.row,.cmp{grid-template-columns:1fr}.band{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><i>LOST &amp; FOUND</i> Kampus</div>
+<nav id="nav"><a href="#beranda" data-r="beranda">Beranda</a><a href="#lapor-hilang" data-r="lapor-hilang">Saya kehilangan</a><a href="#lapor-temu" data-r="lapor-temu">Saya menemukan</a><a href="#petugas" data-r="petugas">Petugas</a></nav></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Prototipe Tugas Besar Kelompok 8 · Data tersimpan di peramban ini · <a data-act="reset">Reset data demo</a></footer>
+<div class="ov" id="ov" hidden></div>
+
+<script>
+var CATS={"Dompet":"👛","Kunci":"🔑","Botol minum":"🧴","Pengisi daya":"🔌","KTM / Kartu":"🪪","Tas":"🎒","Elektronik":"🎧","Lainnya":"📦"};
+var LOCS=["Gedung A","Gedung B","Perpustakaan","Kantin FT","Masjid / Musala","Parkiran","Laboratorium","Lapangan"];
+var PLACES=["Pos Keamanan","Sekretariat BEM","Meja Perpustakaan"];
+var KEY="lf_app_v1",S,officer=false,pending=null,tab="klaim",F={q:"",type:"",cat:""};
+function H(n){return Date.now()-n*36e5}
+function seed(){return{items:[
+{id:"f1",type:"found",name:"Dompet cokelat",cat:"Dompet",desc:"Dompet kulit cokelat, ditemukan di bawah meja.",loc:"Kantin FT",t:H(5),contact:"0812-0000-1111",status:"Diklaim",place:"Pos Keamanan",q:"Kartu apa yang ada di slot paling depan?",a:"kartu ATM biru"},
+{id:"f2",type:"found",name:"Kunci motor Honda",cat:"Kunci",desc:"Kunci motor dengan gantungan beruang kecil.",loc:"Parkiran",t:H(20),contact:"0813-0000-2222",status:"Aktif",place:"Sekretariat BEM",q:"Apa warna gantungan kuncinya?",a:"merah"},
+{id:"f3",type:"found",name:"Botol minum biru",cat:"Botol minum",desc:"Botol stainless biru tua, ada stiker.",loc:"Perpustakaan",t:H(30),contact:"0857-0000-3333",status:"Aktif",place:"Meja Perpustakaan",q:"Stiker apa yang menempel di botol?",a:"kucing"},
+{id:"l1",type:"lost",name:"Dompet cokelat",cat:"Dompet",desc:"Dompet cokelat berisi KTM dan kartu ATM.",loc:"Gedung A",t:H(9),contact:"0821-0000-4444",status:"Aktif"},
+{id:"l2",type:"lost",name:"KTM atas nama Rina",cat:"KTM / Kartu",desc:"KTM Teknik Industri.",loc:"Laboratorium",t:H(26),contact:"0822-0000-5555",status:"Aktif"}],
+claims:[{id:"c1",foundId:"f1",lostId:"l1",answer:"kartu ATM biru",contact:"0821-0000-4444",status:"Menunggu",t:H(1)}]}}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Penyimpanan penuh, foto mungkin tidak tersimpan")}}
+S=load();
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return"x"+Math.random().toString(36).slice(2,9)}
+function fmt(t){return new Date(t).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function get(id){return S.items.filter(function(i){return i.id===id})[0]}
+function opts(a,v){return a.map(function(x){return"<option"+(x===v?" selected":"")+">"+esc(x)+"</option>"}).join("")}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function score(l,f){var s=0;if(l.cat===f.cat)s+=50;else return 0;if(l.loc===f.loc)s+=25;var h=Math.abs(f.t-l.t)/36e5;s+=h<=6?25:h<=48?12:0;return s}
+function matches(it){var o=it.type==="lost"?"found":"lost";return S.items.filter(function(x){return x.type===o&&x.status==="Aktif"}).map(function(x){return{it:x,s:it.type==="lost"?score(it,x):score(x,it)}}).filter(function(m){return m.s>=60}).sort(function(a,b){return b.s-a.s})}
+function lvl(s){return s>=85?"Kecocokan tinggi":"Kecocokan sedang"}
+function pic(it){return it.photo?'<img alt="" src="'+it.photo+'">':CATS[it.cat]||"📦"}
+
+function card(it){var m=it.type==="lost"&&it.status==="Aktif"?matches(it).length:0;
+return'<div class="card" data-act="open" data-id="'+it.id+'"><div class="ph"><span class="tag '+(it.type==="found"?"f":"")+'">'+(it.type==="found"?"DITEMUKAN":"HILANG")+'</span>'+pic(it)+'</div><div class="b"><b>'+esc(it.name)+'</b><span class="small mute">'+esc(it.loc)+' · '+fmt(it.t)+'</span><div>'+(it.status!=="Aktif"?'<span class="chip '+(it.status==="Dikembalikan"?"ok":"")+'">'+(it.status==="Diklaim"?"Menunggu verifikasi":it.status)+'</span>':"")+(m?'<span class="chip m">🔔 '+m+' kecocokan</span>':"")+'</div></div></div>'}
+function list(){var q=F.q.toLowerCase();var r=S.items.filter(function(i){return(!F.type||i.type===F.type)&&(!F.cat||i.cat===F.cat)&&(!q||(i.name+" "+i.desc+" "+i.loc).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return b.t-a.t});
+return r.length?'<div class="grid">'+r.map(card).join("")+'</div>':'<div class="empty">Belum ada laporan yang sesuai.</div>'}
+function home(){var A=function(t,s){return S.items.filter(function(i){return i.type===t&&i.status===s}).length};
+return'<div class="band"><div><h1>Kehilangan sesuatu di kampus? <span>Kami cocokkan.</span></h1><p>Laporkan barang hilang atau temuan di satu tempat. Sistem mencocokkan kategori, lokasi, dan waktu, lalu petugas memverifikasi sebelum barang diserahkan.</p></div><div class="btns"><a class="btn y" href="#lapor-hilang">Saya kehilangan</a><a class="btn o" href="#lapor-temu">Saya menemukan</a></div></div>'+
+'<div class="stats"><div class="stat"><b>'+A("lost","Aktif")+'</b><span class="small mute">Barang dicari</span></div><div class="stat"><b>'+(A("found","Aktif")+A("found","Diklaim"))+'</b><span class="small mute">Barang temuan tersimpan</span></div><div class="stat"><b>'+(A("found","Dikembalikan")+A("lost","Dikembalikan"))+'</b><span class="small mute">Sudah dikembalikan</span></div></div>'+
+'<h2>Daftar laporan</h2><div class="bar"><input id="q" placeholder="Cari barang, lokasi, ciri…" value="'+esc(F.q)+'"><select id="ft"><option value="">Semua jenis</option><option value="lost"'+(F.type==="lost"?" selected":"")+'>Hilang</option><option value="found"'+(F.type==="found"?" selected":"")+'>Ditemukan</option></select><select id="fc"><option value="">Semua kategori</option>'+opts(Object.keys(CATS),F.cat)+'</select></div><div id="list">'+list()+'</div>'}
+
+function nowLocal(){var d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)}
+function photoField(){return'<label>Foto (opsional)</label><input type="file" id="photo" accept="image/*"><div id="pv" class="small mute" style="margin-top:6px"></div>'}
+function lostForm(){return'<div class="panel"><h2>Saya kehilangan barang</h2><p class="mute small">Isi sedetail mungkin agar mudah dicocokkan.</p><form data-form="lost"><label>Nama barang</label><input name="name" required placeholder="mis. Dompet cokelat"><div class="row"><div><label>Kategori</label><select name="cat">'+opts(Object.keys(CATS))+'</select></div><div><label>Lokasi terakhir</label><select name="loc">'+opts(LOCS)+'</select></div></div><label>Perkiraan waktu hilang</label><input type="datetime-local" name="t" required value="'+nowLocal()+'"><label>Ciri-ciri</label><textarea name="desc" rows="3" required placeholder="Warna, merek, isi, tanda khusus…"></textarea><label>Kontak (WA / email)</label><input name="contact" required placeholder="0812…">'+photoField()+'<div class="btns" style="margin-top:18px"><button class="btn o" type="submit">Kirim laporan</button></div></form></div>'}
+function foundForm(){return'<div class="panel"><h2>Saya menemukan barang</h2><p class="mute small">Terima kasih sudah peduli! Serahkan barang ke tempat penyimpanan, lalu laporkan di sini.</p><form data-form="found"><label>Nama barang</label><input name="name" required placeholder="mis. Botol minum biru"><div class="row"><div><label>Kategori</label><select name="cat">'+opts(Object.keys(CATS))+'</select></div><div><label>Lokasi ditemukan</label><select name="loc">'+opts(LOCS)+'</select></div></div><div class="row"><div><label>Waktu ditemukan</label><input type="datetime-local" name="t" required value="'+nowLocal()+'"></div><div><label>Barang disimpan di</label><select name="place">'+opts(PLACES)+'</select></div></div><label>Deskripsi umum</label><textarea name="desc" rows="2" required placeholder="Ciri yang boleh dilihat publik"></textarea>'+photoField()+'<div class="note"><b>Pertanyaan verifikasi</b><br>Buat satu pertanyaan tentang ciri yang tidak kamu tulis di deskripsi. Jawabannya hanya dilihat petugas.</div><label>Pertanyaan</label><input name="q" required placeholder="mis. Apa isi saku depan tas?"><label>Jawaban benar</label><input name="a" required><label>Kontak penemu</label><input name="contact" required placeholder="0812…"><div class="btns" style="margin-top:18px"><button class="btn y" type="submit">Kirim laporan</button></div></form></div>'}
+
+function detail(id){var it=get(id);if(!it)return"";var mm=matches(it);
+var h='<div class="mod"><div class="ph"><button class="x" data-act="close">✕</button><span class="tag '+(it.type==="found"?"f":"")+'">'+(it.type==="found"?"DITEMUKAN":"HILANG")+'</span>'+pic(it)+'</div><div class="in"><h2>'+esc(it.name)+'</h2><span class="chip">'+esc(it.cat)+'</span><span class="chip '+(it.status==="Dikembalikan"?"ok":"")+'">'+(it.status==="Diklaim"?"Menunggu verifikasi":it.status)+'</span>'+
+'<div class="kv"><span>Lokasi</span><span>'+esc(it.loc)+'</span><span>Waktu</span><span>'+fmt(it.t)+'</span><span>Ciri</span><span>'+esc(it.desc)+'</span>'+(it.type==="found"?'<span>Disimpan di</span><span>'+esc(it.place)+'</span>':'<span>Kontak</span><span>'+esc(it.contact)+'</span>')+'</div>';
+if(it.type==="found"&&it.status==="Aktif"){var mine=S.items.filter(function(l){return l.type==="lost"&&l.status==="Aktif"&&score(l,it)>=60});
+h+='<h3>Ini barang saya</h3><form data-form="claim" data-id="'+it.id+'"><div class="note" style="margin-top:0">Jawab pertanyaan verifikasi: <b>'+esc(it.q)+'</b></div><label>Jawaban kamu</label><input name="answer" required>'+(mine.length?'<label>Terkait laporan kehilanganku</label><select name="lostId"><option value="">— tidak ada —</option>'+mine.map(function(l){return'<option value="'+l.id+'">'+esc(l.name)+'</option>'}).join("")+'</select>':"")+'<label>Kontak kamu</label><input name="contact" required placeholder="0812…"><div class="btns" style="margin-top:14px"><button class="btn o" type="submit">Ajukan klaim</button></div></form>'}
+else if(it.type==="found"&&it.status==="Diklaim")h+='<div class="note">Klaim sedang diperiksa petugas di '+esc(it.place)+'.</div>';
+else if(it.status==="Dikembalikan")h+='<div class="note">Barang ini sudah dikembalikan kepada pemilik yang sah. ✓</div>';
+if(it.status==="Aktif"&&mm.length){h+='<h3 style="margin-top:18px">'+(it.type==="lost"?"🔔 Mungkin ini barang Anda":"Mungkin pemiliknya")+'</h3>'+mm.map(function(m){return'<div class="m-row" data-act="open" data-id="'+m.it.id+'"><span><b>'+esc(m.it.name)+'</b><br><span class="small mute">'+esc(m.it.loc)+' · '+fmt(m.it.t)+'</span></span><span class="chip m">'+lvl(m.s)+'</span></div>'}).join("")}
+else if(it.status==="Aktif")h+='<div class="note">Belum ada kecocokan. Sistem akan mencocokkan lagi saat ada laporan baru.</div>';
+return h+'</div></div>'}
+function openD(id){var o=document.getElementById("ov");o.innerHTML=detail(id);o.hidden=false}
+function closeD(){document.getElementById("ov").hidden=true}
+
+function officerView(){
+if(!officer)return'<div class="panel"><h2>Masuk sebagai petugas</h2><p class="mute small">Khusus petugas keamanan / pengurus BEM. PIN demo: <b>1234</b></p><form data-form="pin"><label>PIN</label><input name="pin" type="password" inputmode="numeric" required><div class="btns" style="margin-top:14px"><button class="btn" type="submit">Masuk</button></div></form></div>';
+var pc=S.claims.filter(function(c){return c.status==="Menunggu"}),st=S.items.filter(function(i){return i.type==="found"&&i.status!=="Dikembalikan"}),done=S.items.filter(function(i){return i.type==="found"&&i.status==="Dikembalikan"});
+var h='<div class="btns" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Dasbor Petugas</h2><button class="btn g s" data-act="logout">Keluar</button></div><div class="tabs">'+[["klaim","Klaim ("+pc.length+")"],["simpan","Tersimpan ("+st.length+")"],["riwayat","Riwayat ("+done.length+")"]].map(function(t){return'<button class="btn s '+(tab===t[0]?"y":"g")+'" data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>';
+if(tab==="klaim")h+=pc.length?pc.map(function(c){var f=get(c.foundId),ok=f&&c.answer.trim().toLowerCase()===f.a.trim().toLowerCase();return f?'<div class="claim"><b>'+esc(f.name)+'</b> <span class="small mute">· disimpan di '+esc(f.place)+'</span><div class="small mute" style="margin-top:4px">Pertanyaan: '+esc(f.q)+'</div><div class="cmp"><div><span class="small mute">Jawaban benar</span><br><b>'+esc(f.a)+'</b></div><div><span class="small mute">Jawaban pengklaim</span><br><b>'+esc(c.answer)+'</b></div></div><span class="chip '+(ok?"ok":"")+'">'+(ok?"Jawaban sama":"Jawaban berbeda")+'</span><span class="small mute"> Kontak: '+esc(c.contact)+'</span><div class="btns" style="margin-top:10px"><button class="btn s o" data-act="approve" data-id="'+c.id+'">Setujui &amp; serahkan</button><button class="btn s g" data-act="reject" data-id="'+c.id+'">Tolak</button></div></div>':""}).join(""):'<div class="empty">Tidak ada klaim yang menunggu.</div>';
+if(tab==="simpan")h+=st.length?'<div class="grid">'+st.map(card).join("")+'</div>':'<div class="empty">Tidak ada barang tersimpan.</div>';
+if(tab==="riwayat")h+=done.length?'<div class="grid">'+done.map(card).join("")+'</div>':'<div class="empty">Belum ada barang yang dikembalikan.</div>';
+return h}
+
+function route(){var r=location.hash.slice(1)||"beranda";if(["beranda","lapor-hilang","lapor-temu","petugas"].indexOf(r)<0)r="beranda";pending=null;
+[].forEach.call(document.querySelectorAll("#nav a"),function(a){a.className=a.dataset.r===r?"on":""});
+document.getElementById("app").innerHTML=r==="beranda"?home():r==="lapor-hilang"?lostForm():r==="lapor-temu"?foundForm():officerView();window.scrollTo(0,0)}
+function rerender(){var y=window.scrollY;route();window.scrollTo(0,y)}
+window.addEventListener("hashchange",function(){closeD();route()});
+
+document.addEventListener("click",function(e){var t=e.target.closest("[data-act]");if(!t){if(e.target.id==="ov")closeD();return}
+var a=t.dataset.act,id=t.dataset.id;
+if(a==="open")openD(id);else if(a==="close")closeD();
+else if(a==="tab"){tab=id;rerender()}
+else if(a==="logout"){officer=false;rerender()}
+else if(a==="reset"){if(confirm("Hapus semua data dan kembalikan ke contoh awal?")){S=seed();save();closeD();toast("Data direset");rerender()}}
+else if(a==="approve"){var c=S.claims.filter(function(x){return x.id===id})[0],f=get(c.foundId);c.status="Disetujui";f.status="Dikembalikan";if(c.lostId){var l=get(c.lostId);if(l)l.status="Dikembalikan"}
+S.claims.forEach(function(x){if(x.foundId===f.id&&x.status==="Menunggu")x.status="Ditolak"});save();toast("Barang diserahkan, status: Dikembalikan");rerender()}
+else if(a==="reject"){var c2=S.claims.filter(function(x){return x.id===id})[0];c2.status="Ditolak";var f2=get(c2.foundId);if(!S.claims.some(function(x){return x.foundId===f2.id&&x.status==="Menunggu"}))f2.status="Aktif";save();toast("Klaim ditolak");rerender()}});
+document.addEventListener("input",function(e){if(e.target.id==="q"){F.q=e.target.value;document.getElementById("list").innerHTML=list()}});
+document.addEventListener("change",function(e){var t=e.target;
+if(t.id==="ft"||t.id==="fc"){F.type=document.getElementById("ft").value;F.cat=document.getElementById("fc").value;document.getElementById("list").innerHTML=list()}
+if(t.id==="photo"&&t.files[0]){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,480/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);pending=c.toDataURL("image/jpeg",.7);document.getElementById("pv").innerHTML='<img alt="" src="'+pending+'" style="max-height:90px;border-radius:8px">'};im.src=r.result};r.readAsDataURL(t.files[0])}});
+document.addEventListener("submit",function(e){var f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();var d={};[].forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.value});
+if(k==="pin"){if(d.pin==="1234"){officer=true;rerender()}else toast("PIN salah");return}
+if(k==="claim"){S.claims.push({id:uid(),foundId:f.dataset.id,lostId:d.lostId||"",answer:d.answer,contact:d.contact,status:"Menunggu",t:Date.now()});get(f.dataset.id).status="Diklaim";save();closeD();toast("Klaim terkirim, menunggu verifikasi petugas");rerender();return}
+var it={id:uid(),type:k,name:d.name,cat:d.cat,desc:d.desc,loc:d.loc,t:new Date(d.t).getTime(),contact:d.contact,status:"Aktif",photo:pending||""};
+if(k==="found"){it.place=d.place;it.q=d.q;it.a=d.a}
+S.items.push(it);save();pending=null;location.hash="beranda";route();toast(k==="lost"?"Laporan terkirim!":"Terima kasih! Laporan temuan tercatat");
+if(k==="lost"){var m=matches(it);if(m.length)setTimeout(function(){openD(it.id)},300)}else if(matches(it).length)setTimeout(function(){openD(it.id)},300)});
+route();
+</script>
+</body>
+</html>
